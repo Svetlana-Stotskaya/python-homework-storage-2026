@@ -1,4 +1,6 @@
-CYPHER = {"a": "1", "b": "2", "c": "3", "d": "4", "e": "5", "f": "6",
+#!/usr/bin/env python3
+
+CIPHER = {"a": "1", "b": "2", "c": "3", "d": "4", "e": "5", "f": "6",
           "g": "7", "h": "8", "i": "9", "j": "10", "k": "11", "l": "12",
           "m": "13", "n": "14", "o": "15", "p": "16", "q": "17",
           "r": "18", "s": "19", "t": "20", "u": "21", "v": "22",
@@ -12,11 +14,19 @@ CYPHER = {"a": "1", "b": "2", "c": "3", "d": "4", "e": "5", "f": "6",
           "1": "a", "2": "c", "3": "k", "4": "g", "5": "r", "6": "o",
           "7": "u", "8": "n", "9": "d"}
 
-def decypher(sequence):
-    line = sequence.maketrans(CYPHER)
-    final_string = sequence.translate(line)
-    print(f"Полученная зашифрованная последовательность {final_string}")
+def decipher(sequence):
+    """
+    Превращает числовую последовательность в буквенную, и наоборот, по заданному шифру.
+    :param sequence: Последовательность.
+    :return: Зашифрованная последовательность.
+    """
+    low_line = sequence.lower()
+    print(low_line)
+    line = low_line.maketrans(CIPHER)
+    final_string = low_line.translate(line)
+    return final_string
 
 if __name__ == '__main__':
     some_string = input("Введите какую-нибудь строку ")
-    decypher(some_string)
+    altered_string = decipher(some_string)
+    print(f"Полученная зашифрованная последовательность: {altered_string}")
