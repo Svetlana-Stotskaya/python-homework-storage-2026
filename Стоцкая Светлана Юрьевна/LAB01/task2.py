@@ -16,8 +16,8 @@ def sort_marks(students_list, marks_list):
         for subject in range(len(COURSES)):
             try:
                 temp_mark = int(marks_list[student][subject])
-                if temp_mark > MAXIMUM or temp_mark < MINIMUM:
-                    raise ValueError
+                if not (MINIMUM <= temp_mark <= MAXIMUM):
+                    raise ValueError("Оценки не могут быть слишком маленькими или слишком большими значениями!")
                 avg_mark += temp_mark
                 if temp_mark > max_mark:
                     max_mark = temp_mark
