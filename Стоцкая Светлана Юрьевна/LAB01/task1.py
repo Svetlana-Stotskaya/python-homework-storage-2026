@@ -8,9 +8,7 @@ def check_difference(sequence):
     """
     numbers_list = sequence.split()
     for number in numbers_list:
-        try:
-            int(number)
-        except ValueError:
+        if not number.isdigit():
             return f"Было введено значение '{number}', не являющееся числом. Введите другую последовательность!"
     each_number = len(numbers_list)
     numbers_set = set(numbers_list)
